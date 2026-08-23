@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShadowSec</title>
+  <meta name="description" content="See what your digital shadow reveals." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <span class="badge">PERSONAL OSINT EXPOSURE</span>
+      <h1>ShadowSec</h1>
+      <p>See what your digital shadow reveals.</p>
+    </header>
+
+    <section class="card">
+      <h2>Quick exposure assessment</h2>
+      <label for="name">Professional name</label>
+      <input id="name" placeholder="John Tan" autocomplete="name" />
+
+      <label for="username">Primary username</label>
+      <input id="username" placeholder="johntan88" autocapitalize="none" />
+
+      <label for="github">GitHub profile <span>optional</span></label>
+      <input id="github" type="url" placeholder="https://github.com/johntan88" inputmode="url" />
+
+      <label class="consent">
+        <input id="consent" type="checkbox" />
+        <span>I am assessing myself or a person who has explicitly consented.</span>
+      </label>
+
+      <button id="scan" type="button">Scan my digital shadow</button>
+      <p class="fine">Public V0 demo. This interface currently uses sample findings and does not submit personal data to a live scanner.</p>
+    </section>
+
+    <section id="results" class="card hidden" aria-live="polite">
+      <div class="result-head">
+        <div>
+          <span class="eyebrow">Exposure assessment</span>
+          <h2 id="resultName">Sample profile</h2>
+        </div>
+        <div class="risk high">HIGH</div>
+      </div>
+
+      <div class="metrics">
+        <div><strong>4</strong><span>Correlated sources</span></div>
+        <div><strong>2</strong><span>Material exposures</span></div>
+        <div><strong>1</strong><span>Attack path</span></div>
+      </div>
+
+      <article class="finding high-border">
+        <span class="severity">HIGH · IMPERSONATION</span>
+        <h3>Professional identity can be reconstructed</h3>
+        <p>Public sources consistently expose employer, role, username and professional history, providing enough context for a convincing impersonation attempt.</p>
+        <h4>Recommended action</h4>
+        <p>Reduce unnecessary contact details, remove obsolete public CV copies, and separate personal identifiers from professional profiles where practical.</p>
+      </article>
+
+      <article class="finding medium-border">
+        <span class="severity">MEDIUM · CORRELATION</span>
+        <h3>Username reused across services</h3>
+        <p>The same username appears across multiple public platforms, increasing cross-platform discoverability.</p>
+        <h4>Recommended action</h4>
+        <p>Use distinct aliases for accounts that do not need to be publicly associated with your professional identity.</p>
+      </article>
+
+      <div class="monitor">
+        <h3>Want continuous monitoring?</h3>
+        <p>Self-host ShadowSec to establish a baseline and receive alerts when new public exposure is detected. Your environment pays the compute and API costs, not the public service.</p>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
