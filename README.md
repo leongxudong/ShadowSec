@@ -1,98 +1,100 @@
 # ShadowSec
 
-**See what your digital shadow reveals.**
+**Know when your public digital exposure changes.**
 
-ShadowSec is a consent-based personal OSINT exposure assessment project. It is designed to help people understand what professional identity information is publicly discoverable, how separate pieces of information can combine into impersonation risk, and what to do about it.
+ShadowSec is a consent-based personal digital-exposure monitoring project. Instead of claiming to calculate a precise impersonation-risk score, it establishes a baseline of supported public signals and highlights what changes on later runs.
 
-## V0 scope
+## The problem
 
-The first version focuses on passive, low-cost checks:
+Professionals intentionally maintain a public presence on LinkedIn, GitHub, portfolios and other sites. The useful security question is therefore not:
 
-- username/profile discovery
-- GitHub public-profile exposure
-- cross-platform identity correlation
-- exposure categorisation
-- impersonation-risk explanation
-- actionable remediation guidance
+> "How exposed am I, from 0 to 100?"
 
-The public repository contains the mobile-first interface, project documentation and sample data. Live collection/orchestration is developed separately and the public demo does not perform unrestricted OSINT collection.
+It is:
 
-## Remediation philosophy: stay visible, reduce exploitable exposure
+> **"Has something new appeared in my public attack surface that I should review?"**
 
-ShadowSec is not designed to make professionals disappear from the Internet. The goal is **controlled professional visibility**: remain easy for recruiters, clients and peers to discover while reducing unnecessary exposure that enables impersonation, phishing or personal targeting.
+ShadowSec is designed around that second question.
 
-### Keep public
+## Current workflow
 
-These usually support professional reachability and credibility:
+The private execution layer currently performs passive collection using:
+
+- Maigret username/profile discovery
+- GitHub public-profile metadata
+
+A run produces a reusable baseline snapshot. A later run can compare against that baseline and report:
+
+- **NEW PROFILE MATCH** — a username/profile URL appears that was not in the baseline
+- **PROFILE NO LONGER RETURNED** — a previously observed match disappears
+- **GITHUB FIELD CHANGED** — a supported public profile field changes
+- **NO EXPOSURE CHANGES DETECTED** — supported signals remain stable
+
+Username matches can be false positives. ShadowSec treats them as review candidates, not proof that a profile belongs to the assessed person.
+
+## Why there is no risk score
+
+Earlier POC versions used a hand-weighted 0–100 impersonation-risk score. That was removed because the precision was not empirically calibrated and could imply more certainty than the collectors support.
+
+The current design reports observable evidence and change events instead.
+
+## Public repository vs private core
+
+This public repository contains:
+
+- the project explanation
+- a mobile-first sample interface
+- sample/demonstration content
+
+The public interface does **not** send personal data to an unrestricted live OSINT service.
+
+Collection, baseline and comparison logic is developed separately in a private execution repository so credentials, operational configuration, scan history and personal assessment output are not exposed through the public project.
+
+## Target operating model
+
+```text
+consented identity
+      ↓
+passive public collection
+      ↓
+current snapshot
+      ↓
+compare with private baseline
+      ↓
+new / removed / changed exposure
+      ↓
+review and remediate if necessary
+```
+
+A future self-hosted monitoring mode can schedule the comparison and alert only when supported exposure changes are detected.
+
+## Remediation philosophy
+
+ShadowSec is not designed to make professionals disappear from the Internet. The target state is **controlled professional visibility**:
+
+### Keep authoritative professional presence
+
+Usually useful to keep public:
 
 - professional name
 - current role and employer
 - skills and certifications
-- LinkedIn profile
+- LinkedIn
 - GitHub and portfolio
-- selected employment history
-- publications, projects and professional achievements
+- selected professional achievements
 
-### Keep public with controls
+### Reduce unnecessary aggregation
 
-Useful channels should remain reachable, but separated from high-value personal accounts:
+Where practical, remove stale or unnecessary copies that centralise contact and identity data, such as old CV mirrors and third-party people-search/data-broker profiles.
 
-- dedicated professional email alias
-- portfolio contact form
-- professional social accounts
-- public GitHub identity with private email protected
+### Protect high-value identity accounts
 
-A recruiter should still have a clear way to contact you without requiring your personal mobile number or primary personal mailbox to be publicly indexed.
-
-### Remove or restrict
-
-These usually add little recruiter value while materially increasing impersonation or privacy risk:
-
-- personal mobile number
-- personal email address
-- home address or precise residential location
-- date of birth and identity-document information
-- family details
-- private social-media identities
-- obsolete public CVs containing unnecessary personal contact information
-
-### Reduce broker aggregation, not authoritative presence
-
-Where practical, ShadowSec recommends removing or opting out of third-party data-broker copies while preserving authoritative professional sources.
-
-For example:
-
-- **Keep:** LinkedIn, personal portfolio, GitHub, professional publications
-- **Remove / opt out:** RocketReach, Apollo, SignalHire, ContactOut, stale CV mirrors and similar aggregator copies where feasible
-
-This keeps recruiter discoverability intact while reducing the number of third parties that centralise and redistribute contact data.
-
-## Two separate outcomes
-
-ShadowSec should distinguish **professional visibility** from **sensitive exposure** rather than treating all public information as bad.
-
-An ideal result may look like:
-
-- Professional visibility: **High**
-- Sensitive exposure: **Low**
-- Impersonation risk: **Low to Medium**
-
-The target state is not invisibility. It is a strong, authoritative professional presence with minimal unnecessary personal data attached to it.
-
-## Product model
-
-### Quick Scan
-A limited one-off assessment through the ShadowSec web interface.
-
-### Self-hosted Monitor
-Users who want recurring monitoring run ShadowSec in their own environment and supply their own compute, API quotas and email configuration. The intended workflow is:
-
-`baseline -> scheduled passive re-scan -> diff -> risk change -> alert`
+Use passkeys or phishing-resistant MFA on email, LinkedIn, GitHub and other accounts that anchor professional identity.
 
 ## Responsible use
 
-ShadowSec is intended for self-assessment or assessment of a person who has explicitly consented. Do not use it to build dossiers on arbitrary individuals, bypass access controls, scrape private accounts, or obtain non-public personal information.
+ShadowSec is intended for self-assessment or assessment of a person who has explicitly consented. Do not use it to build dossiers on arbitrary people, bypass access controls, scrape private accounts or obtain non-public personal information.
 
 ## Status
 
-V0 proof of concept under active development.
+**V1 architecture / active POC.** Baseline and delta comparison are implemented in the private core. Automated recurring notification is a future enhancement.
