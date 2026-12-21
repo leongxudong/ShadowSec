@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+credentials.json
+client_secret*.json
+*token*.json
+review-*.html
+shadowsec-mailbox-*.html
+evidence/

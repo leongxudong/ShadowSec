@@ -1,0 +1,3 @@
+# Upstream authentication SDKs only; no paid APIs. Demo and regression tests use stdlib.
+google-auth-oauthlib==1.6.0
+msal==1.40.0

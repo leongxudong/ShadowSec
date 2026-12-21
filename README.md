@@ -4,6 +4,22 @@
 
 ShadowSec is a consent-based personal digital-exposure monitoring project. Instead of claiming to calculate a precise impersonation-risk score, it establishes a baseline of supported public signals and highlights what changes on later runs.
 
+## New: local mailbox review (Gmail and Outlook)
+
+Discover possible forgotten accounts and mailing lists from your own mailbox. This independent module is free and uses read-only OAuth, with no paid service or AI API. It produces a private local HTML report with account evidence, mailing-list groups, protected sender flags and links for manual review in the provider.
+
+**Try it immediately without connecting your mailbox:**
+
+```bash
+python -m mailbox_review demo --open
+```
+
+For real Gmail or Outlook, follow the [mailbox review setup guide](docs/mailbox-review.md). Both providers require your own one-time app registration and browser consent. No tokens or email bodies are persisted. Unsubscription and account closure are manually confirmed in your mail provider or the service website; ShadowSec does not contact arbitrary unsubscribe endpoints.
+
+[![Mailbox review CI](https://github.com/leongxudong/ShadowSec/actions/workflows/mailbox-review.yml/badge.svg)](https://github.com/leongxudong/ShadowSec/actions/workflows/mailbox-review.yml)
+
+Validation uses synthetic provider HTTP contracts and local report generation on Linux, Windows and macOS. Live authenticated personal-mailbox tests require account-owner consent and are not claimed by CI.
+
 ## The problem
 
 Professionals intentionally maintain a public presence on LinkedIn, GitHub, portfolios and other sites. The useful security question is therefore not:
@@ -45,10 +61,11 @@ This public repository contains:
 - the project explanation
 - a mobile-first sample interface
 - sample/demonstration content
+- independent, executable mailbox review for Gmail and Outlook
 
 The public interface does **not** send personal data to an unrestricted live OSINT service.
 
-Collection, baseline and comparison logic is developed separately in a private execution repository so credentials, operational configuration, scan history and personal assessment output are not exposed through the public project.
+The public-profile collection, baseline and comparison logic is developed separately in a private execution repository so credentials, operational configuration, scan history and personal assessment output are not exposed through the public project.
 
 ## Target operating model
 
@@ -97,4 +114,6 @@ ShadowSec is intended for self-assessment or assessment of a person who has expl
 
 ## Status
 
-**V1 architecture / active POC.** Baseline and delta comparison are implemented in the private core. Automated recurring notification is a future enhancement.
+**Public exposure monitor:** V1 architecture / active POC, with baseline and delta comparison implemented in the private core. Automated recurring notification is a future enhancement.
+
+**Mailbox review:** independent public tool; see its CI and [acceptance checklist](docs/mailbox-review.md#validation-and-acceptance).
